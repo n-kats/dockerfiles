@@ -331,6 +331,8 @@ docker run --rm \
   "${docker_options[@]}" \
   "$image_name" bash -c "
 umask 000
+echo \"[INFO] uv: \$(uv --version)\"
+echo \"[INFO] Node.js: \$(node --version)\"
 export GIT_CONFIG_GLOBAL=\"/home/ubuntu/.config/git/config\"
 mkdir -p \"\$(dirname \"\$GIT_CONFIG_GLOBAL\")\"
 touch \"\$GIT_CONFIG_GLOBAL\"

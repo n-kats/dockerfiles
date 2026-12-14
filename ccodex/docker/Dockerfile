@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ENV DEBIAN_FRONTEND=noninteractive \
     TZ=Asia/Tokyo \
@@ -37,7 +37,7 @@ RUN apt-get update \
     tree \
     unzip \
     xz-utils \
- && curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
+ && curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
  && apt-get install -y nodejs \
  && ln -sf /usr/bin/fdfind /usr/local/bin/fd \
  && git lfs install --system \
@@ -47,8 +47,9 @@ RUN git config --system i18n.commitEncoding utf-8 \
  && git config --system i18n.logOutputEncoding utf-8 \
  && git config --system --add safe.directory /workspace
 
-RUN corepack enable \
- && corepack prepare pnpm@latest --activate
+RUN npm install --global corepack@latest \
+ && corepack enable \
+ && corepack install --global pnpm@latest
 
 RUN set -eux; \
   mkdir -p "$PLAYWRIGHT_BROWSERS_PATH" "$BUN_INSTALL" /usr/local/bin; \
